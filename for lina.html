@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You</title>
+
+<style>
+    body {
+        margin: 0;
+        overflow: hidden;
+        font-family: Arial, sans-serif;
+    }
+
+    /* ===== FIRST PAGE (CUTE) ===== */
+    #start {
+        position: absolute;
+        width: 100%;
+        height: 100vh;
+        background: linear-gradient(135deg, #ffb6c1, #ffc0cb);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    #start h2 {
+        color: #fff;
+        font-size: 26px;
+    }
+
+    .cat {
+        font-size: 40px;
+    }
+
+    button {
+        margin: 10px;
+        padding: 12px 20px;
+        border: none;
+        border-radius: 20px;
+        background: white;
+        color: #ff4d6d;
+        cursor: pointer;
+        font-size: 16px;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #ffe6ea;
+    }
+
+    /* ===== HACK SCREEN ===== */
+    #hackScreen {
+        display: none;
+        width: 100%;
+        height: 100vh;
+        position: absolute;
+        top: 0;
+        left: 0;
+        background: black;
+    }
+
+    canvas {
+        display: block;
+    }
+
+    /* FINAL MESSAGE BOX */
+    #finalMessage {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        text-align: center;
+        font-size: 24px;
+        color: #00ff00;
+        display: none;
+
+        background: rgba(0, 0, 0, 0.9);
+        padding: 25px;
+        border-radius: 10px;
+        box-shadow: 0 0 15px #00ff00;
+    }
+</style>
+</head>
+
+<body>
+
+<!-- 💗 CUTE PAGE -->
+<div id="start">
+    <div class="cat">🐱💖🐾</div>
+    <h2>Do you ever smile for no reason… and then realize it’s because of me?</h2>
+
+    <button onclick="startHack()">Maybe 😶</button>
+    <button onclick="startHack()">Yes… a little</button>
+    <button onclick="startHack()">Way too much 😳</button>
+</div>
+
+<!-- 🖤 HACK PAGE -->
+<div id="hackScreen">
+    <canvas id="matrix"></canvas>
+
+    <div id="finalMessage">
+	    <p>Target identified: Lina Benyaaqub</p>
+        <p>Access granted…</p>
+        <p>Your heart is now under control.</p>
+        <span><p>— Executor: <p>&lt;Your Sniper&gt;</p></p></span>
+    </div>
+</div>
+
+<script>
+function startHack() {
+    document.getElementById("start").style.display = "none";
+    document.getElementById("hackScreen").style.display = "block";
+
+    startMatrix();
+
+    setTimeout(() => {
+        document.getElementById("finalMessage").style.display = "block";
+    }, 4000);
+}
+
+// MATRIX EFFECT
+function startMatrix() {
+    const canvas = document.getElementById("matrix");
+    const ctx = canvas.getContext("2d");
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const letters = "01";
+    const fontSize = 16;
+    const columns = canvas.width / fontSize;
+
+    const drops = [];
+
+    for (let i = 0; i < columns; i++) {
+        drops[i] = 1;
+    }
+
+    function draw() {
+        ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.fillStyle = "#00ff00";
+        ctx.font = fontSize + "px monospace";
+
+        for (let i = 0; i < drops.length; i++) {
+            const text = letters.charAt(Math.floor(Math.random() * letters.length));
+            ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+            if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                drops[i] = 0;
+            }
+
+            drops[i]++;
+        }
+    }
+
+    setInterval(draw, 33);
+}
+
+// Responsive
+window.addEventListener("resize", () => {
+    const canvas = document.getElementById("matrix");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+});
+</script>
+
+</body>
+</html>
